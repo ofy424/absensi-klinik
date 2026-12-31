@@ -1,88 +1,116 @@
 # absensi-klinik
 
-**Absen Studio - Karyawan Klinik Ibu dan Anak**
+Aplikasi web React + TypeScript untuk absensi karyawan klinik (QR dan selfie), pengelolaan jadwal shift, pengajuan cuti/izin, serta laporan bulanan.
 
-Demo interaktif berbasis React untuk absensi, jadwal, pengajuan, dan laporan klinik. Aplikasi produksi dan demo publik dipisahkan: GitHub Pages hanya memakai data simulasi di browser, sedangkan backend produksi tetap dikonfigurasi terpisah.
+**Live Demo:** [ofy424.github.io/absensi-klinik](https://ofy424.github.io/absensi-klinik/)
 
-[![Buka Live Demo](docs/demo-button.png)](https://ofy424.github.io/absensi-klinik/)
+![Tampilan utama absensi-klinik pada laptop dan ponsel dalam Mode Demo](docs/images/absensi-klinik-hero.png)
 
-![Showcase desktop dan mobile](docs/showcase-promo.jpg)
+## Daftar Isi
 
-## Galeri tampilan fitur
+- [Mode Demo dan Kredensial](#mode-demo-dan-kredensial)
+- [Fitur Aplikasi](#fitur-aplikasi)
+- [Teknologi yang Dipakai](#teknologi-yang-dipakai)
+- [Struktur Proyek](#struktur-proyek)
+- [Cara Menjalankan dan Menguji di Lokal](#cara-menjalankan-dan-menguji-di-lokal)
+- [Deploy GitHub Pages dan Produksi](#deploy-github-pages-dan-produksi)
+- [Keterbatasan yang Diketahui](#keterbatasan-yang-diketahui)
+- [Lisensi](#lisensi)
 
-Tangkapan layar berikut menampilkan fitur utama dalam mockup laptop dan ponsel. Data di gambar bersifat ilustratif dan hanya untuk demo.
+## Mode Demo dan Kredensial
 
-| Dasbor Admin | Kehadiran Tim |
-|---|---|
-| ![Dasbor Admin di laptop dan ponsel](docs/showcase-admin-dashboard.jpg) | ![Kehadiran Tim di laptop dan ponsel](docs/showcase-team-attendance.jpg) |
+Halaman GitHub Pages berjalan dalam **Mode Demo Terisolasi** (`VITE_DEMO_MODE=true`) menggunakan data simulasi lokal di `localStorage` browser, tanpa terhubung ke backend atau database produksi. Klik **"Isi Otomatis Akun Demo"** pada halaman login atau gunakan akun berikut:
 
-| Jadwal & Shift | Manajemen Karyawan |
-|---|---|
-| ![Jadwal dan shift di laptop dan ponsel](docs/showcase-admin-schedules.jpg) | ![Manajemen karyawan di laptop dan ponsel](docs/showcase-admin-employees.jpg) |
-
-| Absensi Karyawan |
-|---|
-| ![Absensi karyawan di laptop dan ponsel](docs/showcase-admin-attendance.jpg) |
-
-## Akun demo
-
-| Peran | Nama contoh | Username | PIN |
+| Peran | Nama Contoh | Username | PIN |
 |---|---|---|---|
 | Admin Klinik | Admin Demo | `admin.demo` | `123456` |
 | Karyawan | Siti Rahma | `karyawan.demo` | `123456` |
 
-Halaman login menyediakan tombol **Isi Otomatis Akun Demo** untuk kedua akun. Demo Pages aktif otomatis di `*.github.io`; data contoh dan perubahan yang didukung hanya disimpan di `localStorage` browser Anda. Tidak ada koneksi ke atau perubahan pada database produksi. Perubahan absensi manual oleh Admin dan pengelolaan QR cetak dinonaktifkan di demo, dengan pesan jelas dan tanpa perubahan palsu. Gunakan **Reset data simulasi di browser ini** di halaman masuk untuk mengembalikan seed.
+## Fitur Aplikasi
 
-## Fitur utama
+### 1. Dasbor Admin dan Kepala Klinik
 
-- Login berbasis username dan PIN, dengan peran Admin/Kepala Klinik serta karyawan.
-- Absensi QR atau selfie dengan pemeriksaan lokasi pada instalasi produksi.
-- Beranda, jadwal dan shift, riwayat, kehadiran tim, pengajuan cuti/izin/sakit, profil, dasbor, serta laporan bulanan.
-- Pengelolaan karyawan, lokasi, pengaturan, dan absensi manual oleh Admin.
-- Ekspor laporan ke Excel dan PDF, notifikasi email, serta instalasi PWA.
+![Halaman Dasbor absensi-klinik dengan ringkasan statistik kehadiran](docs/images/absensi-klinik-fitur-dasbor.png)
 
-Mode demo memvisualisasikan UI dengan data contoh lokal; fitur kamera, GPS, email, penyimpanan Drive, dan server produksi tidak dijalankan oleh demo publik.
+Dasbor menampilkan ringkasan kehadiran karyawan, keterlambatan, izin/cuti, serta kondisi shift pada periode berjalan. Pengguna dengan peran Kepala Klinik atau Admin dapat memantau kondisi harian klinik sebelum membuka rincian per menu.
 
-## Teknologi
+### 2. Kehadiran Tim dan Absensi Karyawan
 
-React, TypeScript, Vite, React Router, Vitest, Cloudflare Pages Functions, Google Apps Script, Google Sheets, Google Drive, dan MailApp.
+![Halaman Kehadiran Tim absensi-klinik pada tampilan laptop](docs/images/absensi-klinik-fitur-kehadiran.png)
 
-## Menjalankan lokal
+Karyawan mencatat absensi masuk dan pulang melalui pemindaian QR atau selfie dengan pemeriksaan lokasi pada mode produksi, sedangkan tim dan pimpinan memantau status hadir harian pada menu **Kehadiran Tim**. Halaman **Riwayat** dan **Pengajuan** mencatat rekap absensi pribadi serta pengajuan cuti, izin, atau sakit.
 
-Prasyarat: Node.js 22+ dan npm.
+### 3. Jadwal, Shift, dan Manajemen Karyawan
 
-```powershell
-npm install
-npm test
-npm run build
-npm run build:gas
-npm run dev
+![Halaman Jadwal dan Shift Admin di absensi-klinik](docs/images/absensi-klinik-fitur-jadwal.png)
+
+Admin dapat mengatur daftar karyawan, lokasi absensi beserta radiusnya, definisi shift (misalnya Pagi dan Sore), serta pembagian jadwal bulanan. Perubahan jadwal atau penugasan pengganti dapat dilakukan langsung dari panel admin.
+
+### 4. Laporan Bulanan, Ekspor Excel, dan PDF
+
+![Halaman Laporan Bulanan absensi-klinik dengan opsi ekspor Excel dan PDF](docs/images/absensi-klinik-fitur-laporan.png)
+
+Menu **Laporan** menyusun rekap kehadiran bulanan per karyawan untuk dievaluasi atau diarsipkan. Data rekap dapat diekspor ke file Excel (`.xlsx`) menggunakan SheetJS maupun dicetak ke format PDF menggunakan `jsPDF` dan `jspdf-autotable`.
+
+## Teknologi yang Dipakai
+
+- **Frontend:** React `19.2.0`, TypeScript `5.9.3`, Vite `8.4.6`, React Router `7.18.8`
+- **QR, Dokumen & Utilitas:** `qrcode`, `jsqr`, `xlsx`, `jspdf`, `jspdf-autotable`
+- **API Proxy:** Cloudflare Pages Functions (`functions/api/[[path]].ts`)
+- **Backend Produksi (Opsional):** Google Apps Script (`apps-script/`), Google Sheets, Google Drive, dan `MailApp`
+- **Pengujian:** Vitest `5.1.2`, Testing Library (`@testing-library/react`, `@testing-library/user-event`), `jsdom`
+
+## Struktur Proyek
+
+```text
+.
+├── .github/workflows/pages.yml   # Workflow build & deploy demo ke GitHub Pages
+├── apps-script/                  # Backend TypeScript yang dibundel ke Google Apps Script
+├── docs/
+│   ├── PANDUAN-DEPLOY.md         # Panduan instalasi produksi langkah demi langkah
+│   ├── images/                   # Gambar showcase utama dan fitur (1600x900)
+│   ├── screenshots/              # Screenshot sumber Mode Demo (1440x900 & 390x844)
+│   └── templates/                # Template HTML & script render PNG
+├── functions/                    # Proxy Cloudflare Pages Functions ke Apps Script
+├── public/                       # Ikon PWA, manifest, service worker, dan _headers
+├── scripts/                      # Script build Apps Script, Pages, dan UI smoke test
+├── src/                          # Kode React (components, context, lib, pages)
+├── tests/                        # 17 file unit & integration test Vitest
+├── package.json
+└── vite.config.ts
 ```
 
-Buka URL Vite dengan `?demo=1` untuk mengaktifkan simulasi lokal, misalnya `http://127.0.0.1:5173/?demo=1`. Gunakan salah satu akun pada tabel di atas. Mode demo tidak memerlukan `.dev.vars` dan tidak mengirim permintaan API.
+## Cara Menjalankan dan Menguji di Lokal
 
-Pemeriksaan opsional UI headless:
+Prasyarat: **Node.js 22+** dan **npm**.
 
-```powershell
-npm run test:ui
-```
+1. Pasang dependency dan jalankan pengujian:
+   ```powershell
+   npm ci
+   npm test
+   ```
+2. Jalankan pemeriksaan tipe dan build:
+   ```powershell
+   npm run typecheck
+   npm run build
+   npm run build:gas
+   ```
+3. Jalankan server pengembangan lokal:
+   ```powershell
+   npm run dev
+   ```
+   Buka `http://127.0.0.1:5173/?demo=1` untuk mengaktifkan Mode Demo lokal tanpa `.dev.vars` atau backend.
 
-## GitHub Pages
+## Deploy GitHub Pages dan Produksi
 
-Workflow `.github/workflows/pages.yml` membangun dan menerbitkan versi demo secara otomatis saat perubahan masuk ke branch `main`. Build menggunakan base path `/absensi-klinik/` dan `VITE_DEMO_MODE=true`. Tidak ada secret produksi yang diperlukan oleh workflow.
+- **GitHub Pages (Demo):** Workflow [`.github/workflows/pages.yml`](.github/workflows/pages.yml) otomatis membangun versi demo (`VITE_DEMO_MODE='true'`, `VITE_BASE_PATH=/absensi-klinik/`) dan memublikasikan `dist/` setiap push ke `main`.
+- **Produksi (Cloudflare Pages + Google Apps Script):** Lihat panduan lengkap di [Panduan Deploy](docs/PANDUAN-DEPLOY.md). Jangan memasukkan URL Apps Script atau `APP_SHARED_SECRET` ke kode frontend atau workflow publik.
 
-Jika Pages belum aktif, buka **Settings → Pages**, pilih **GitHub Actions** sebagai build and deployment source, lalu jalankan ulang workflow. Demo tersedia di [ofy424.github.io/absensi-klinik](https://ofy424.github.io/absensi-klinik/).
+## Keterbatasan yang Diketahui
 
-## Instalasi produksi
+- **Fitur perangkat & server dinonaktifkan di Mode Demo:** Kamera QR/selfie, verifikasi lokasi GPS, pengiriman email, penyimpanan Google Drive, serta perubahan absensi manual/QR cetak oleh Admin dinonaktifkan pada demo publik dan hanya berjalan di instalasi produksi.
+- **Data demo tersimpan lokal:** Perubahan di Mode Demo disimpan di `localStorage` browser; gunakan tombol **Reset data simulasi di browser ini** di halaman masuk untuk mengembalikan data awal.
 
-Backend Google Apps Script dan Cloudflare Pages Functions merupakan instalasi terpisah dari demo GitHub Pages. Untuk membuat backend Anda sendiri, lihat [Panduan Deploy](docs/PANDUAN-DEPLOY.md). URL Apps Script dan `APP_SHARED_SECRET` harus disimpan sebagai konfigurasi privat di lingkungan deployment—jangan pernah memasukkannya ke source frontend, workflow publik, atau nilai `VITE_*`.
+## Lisensi
 
-Contoh file environment hanya berisi placeholder. Jangan mengunggah `.env`, `.dev.vars`, `.clasp.json`, token, kunci, atau database produksi ke repository ini.
-
-## Pengujian
-
-```powershell
-npm run typecheck
-npm test
-npm run build
-```
+Repository ini tidak menggunakan lisensi open-source (hak cipta dilindungi pemilik). Kode dan aset disediakan sebagai portofolio publik untuk keperluan peninjauan karya, bukan untuk disalin atau didistribusikan ulang tanpa izin.
