@@ -1,0 +1,4 @@
+# Salin menjadi .dev.vars hanya untuk menguji proxy backend milik Anda.
+# Isi nilai privat secara lokal; jangan commit file .dev.vars.
+APPS_SCRIPT_URL=
+APP_SHARED_SECRET=
