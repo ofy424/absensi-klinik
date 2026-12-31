@@ -1,5 +1,5 @@
 import { Suspense, lazy, type ReactNode } from 'react';
-import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter, HashRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { AppShell } from './components/AppShell';
 import { Brand, Spinner } from './components/ui';
 import { AuthProvider, useAuth } from './context/AuthContext';
@@ -75,9 +75,14 @@ function RequireRole({ role, children }: { role: 'kepala' | 'admin'; children: R
   return <>{children}</>;
 }
 
+function AppRouter({ children }: { children: ReactNode }) {
+  if (import.meta.env.VITE_DEMO_MODE === 'true') return <HashRouter>{children}</HashRouter>;
+  return <BrowserRouter basename={import.meta.env.BASE_URL}>{children}</BrowserRouter>;
+}
+
 export function App() {
   return (
-    <BrowserRouter basename={import.meta.env.BASE_URL}>
+    <AppRouter>
       <ToastProvider>
         <AuthProvider>
           <Suspense fallback={<FullPageLoading label="Menyiapkan halaman…" />}>
@@ -109,6 +114,6 @@ export function App() {
           </Suspense>
         </AuthProvider>
       </ToastProvider>
-    </BrowserRouter>
+    </AppRouter>
   );
 }
