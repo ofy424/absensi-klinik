@@ -1,12 +1,28 @@
 # absensi-klinik
 
-**Absen Studio - Absensi Karyawan Klinik Ibu dan Anak**
+**Absen Studio - Karyawan Klinik Ibu dan Anak**
 
 Demo interaktif berbasis React untuk absensi, jadwal, pengajuan, dan laporan klinik. Aplikasi produksi dan demo publik dipisahkan: GitHub Pages hanya memakai data simulasi di browser, sedangkan backend produksi tetap dikonfigurasi terpisah.
 
 [![Buka Live Demo](docs/demo-button.png)](https://ofy424.github.io/absensi-klinik/)
 
 ![Showcase desktop dan mobile](docs/showcase-promo.jpg)
+
+## Galeri tampilan fitur
+
+Tangkapan layar berikut menampilkan fitur utama dalam mockup laptop dan ponsel. Data di gambar bersifat ilustratif dan hanya untuk demo.
+
+| Dasbor Admin | Kehadiran Tim |
+|---|---|
+| ![Dasbor Admin di laptop dan ponsel](docs/showcase-admin-dashboard.jpg) | ![Kehadiran Tim di laptop dan ponsel](docs/showcase-team-attendance.jpg) |
+
+| Jadwal & Shift | Manajemen Karyawan |
+|---|---|
+| ![Jadwal dan shift di laptop dan ponsel](docs/showcase-admin-schedules.jpg) | ![Manajemen karyawan di laptop dan ponsel](docs/showcase-admin-employees.jpg) |
+
+| Absensi Karyawan |
+|---|
+| ![Absensi karyawan di laptop dan ponsel](docs/showcase-admin-attendance.jpg) |
 
 ## Akun demo
 
